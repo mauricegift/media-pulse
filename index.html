@@ -62,8 +62,9 @@
   aside .btn{margin-top:18px;justify-content:center}
   aside .close{position:absolute;top:18px;right:18px;background:#ffffff;border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer}
   aside small{margin-top:auto;color:var(--muted)}
-  main{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:150px 0 40px}
-  section{margin:70px 0}
+  main{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:96px 0 10px}
+  section{margin:56px 0}
+  main section:first-child{margin-top:0}
   h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;font-weight:900;letter-spacing:-.5px}
   h1 .accent{color:var(--accent)}
   h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;margin-bottom:10px}
@@ -93,8 +94,8 @@
   .download{padding:52px 40px;text-align:center;background:var(--soft)}
   .download img.logo{width:84px;height:84px;border-radius:22px;margin-bottom:18px}
   .download p{color:var(--muted);margin:14px auto 30px;max-width:560px}
-  footer{border-top:1px solid var(--border);margin-top:90px}
-  .foot-inner{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:28px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.94rem}
+  footer{border-top:1px solid var(--border);margin-top:44px}
+  .foot-inner{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:16px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.94rem}
   .foot-brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
   .foot-brand img{width:30px;height:30px;border-radius:9px}
   .foot-links{display:flex;gap:24px;flex-wrap:wrap}
@@ -106,7 +107,7 @@
     .hero{grid-template-columns:1fr;padding:36px 26px;text-align:center}
     .hero p{margin-inline:auto}
     .cta,.meta{justify-content:center}
-    main{padding-top:120px}
+    main{padding-top:88px}
     .download{padding:40px 24px}
   }
 </style>
@@ -145,7 +146,7 @@
   <section class="hero glass" data-aos="fade-up">
     <div>
       <h1>Stream it. Download it. <span class="accent">Play it offline.</span></h1>
-      <p>MediaPulse is a free Android media app by Gifted Tech. Search YouTube, stream audio or video instantly, download in your chosen quality, save TikTok videos, and enjoy everything offline in one beautiful player.</p>
+      <p>MediaPulse is a free Android media app by Gifted Tech. Search YouTube and stream or download audio and video in your chosen quality. Save TikTok videos, photo slides and audio without watermark. Enjoy everything offline in one beautiful player.</p>
       <div class="cta">
         <a class="btn" href="https://github.com/mauricegift/media-pulse/releases/latest/download/app-release.apk"><i class="fa-brands fa-android"></i> Download for Android</a>
         <a class="btn ghost" href="#features">See features</a>
@@ -168,7 +169,7 @@
       <div class="card glass" data-aos="fade-up" data-aos-delay="0"><div class="icon"><i class="fa-solid fa-magnifying-glass"></i></div><h3>YouTube search</h3><p>Search YouTube right inside the app with fast results, thumbnails, duration and view counts.</p></div>
       <div class="card glass" data-aos="fade-up" data-aos-delay="120"><div class="icon"><i class="fa-solid fa-headphones"></i></div><h3>Stream audio or video</h3><p>Tap a result and choose. Stream audio for music, or watch the video in the pro player with quality switching.</p></div>
       <div class="card glass" data-aos="fade-up" data-aos-delay="240"><div class="icon"><i class="fa-solid fa-download"></i></div><h3>Downloads your way</h3><p>Download audio or video in the quality you pick, up to 10 at once with a smart queue for the rest.</p></div>
-      <div class="card glass" data-aos="fade-up" data-aos-delay="0"><div class="icon"><i class="fa-brands fa-tiktok"></i></div><h3>TikTok saver</h3><p>Paste a TikTok link and save the video straight to your library for offline watching.</p></div>
+      <div class="card glass" data-aos="fade-up" data-aos-delay="0"><div class="icon"><i class="fa-brands fa-tiktok"></i></div><h3>TikTok saver</h3><p>Paste a TikTok link to preview and save watermark free videos in HD, photo slides and the original audio.</p></div>
       <div class="card glass" data-aos="fade-up" data-aos-delay="120"><div class="icon"><i class="fa-solid fa-folder-open"></i></div><h3>Offline library</h3><p>Audio and video tabs, downloaded and device media, folders and multi select delete. Your collection, organised.</p></div>
       <div class="card glass" data-aos="fade-up" data-aos-delay="240"><div class="icon"><i class="fa-solid fa-circle-play"></i></div><h3>Pro player</h3><p>Mini player, notification controls, repeat and shuffle, up next queue and background playback.</p></div>
     </div>
@@ -182,10 +183,15 @@
       <figure data-aos="fade-up" data-aos-delay="80"><img src="public/assets/search_results.jpg" alt="Search results" loading="lazy"><figcaption>Search Results</figcaption></figure>
       <figure data-aos="fade-up" data-aos-delay="160"><img src="public/assets/download_chooser.jpg" alt="Download audio or video" loading="lazy"><figcaption>Audio or Video</figcaption></figure>
       <figure data-aos="fade-up" data-aos-delay="240"><img src="public/assets/quality_picker.jpg" alt="Choose video quality" loading="lazy"><figcaption>Quality Picker</figcaption></figure>
-      <figure data-aos="fade-up" data-aos-delay="320"><img src="public/assets/now_playing.jpg" alt="Now playing" loading="lazy"><figcaption>Now Playing</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="320"><img src="public/assets/tiktok_saver.jpg" alt="TikTok media saver" loading="lazy"><figcaption>TikTok Saver</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="400"><img src="public/assets/tiktok_video.jpg" alt="TikTok video stream and download" loading="lazy"><figcaption>TikTok Video</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="480"><img src="public/assets/tiktok_photos.jpg" alt="TikTok photo slides" loading="lazy"><figcaption>TikTok Photo Slides</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="560"><img src="public/assets/now_playing.jpg" alt="Now playing" loading="lazy"><figcaption>Now Playing</figcaption></figure>
       <figure data-aos="fade-up" data-aos-delay="400"><img src="public/assets/up_next_queue.jpg" alt="Up next queue" loading="lazy"><figcaption>Up Next Queue</figcaption></figure>
       <figure data-aos="fade-up" data-aos-delay="480"><img src="public/assets/library_audio.jpg" alt="Audio library" loading="lazy"><figcaption>Audio Library</figcaption></figure>
       <figure data-aos="fade-up" data-aos-delay="560"><img src="public/assets/library_video.jpg" alt="Video library" loading="lazy"><figcaption>Video Library</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="640"><img src="public/assets/settings.jpg" alt="Settings and app updates" loading="lazy"><figcaption>Settings</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="720"><img src="public/assets/updater.jpg" alt="In app updater" loading="lazy"><figcaption>App Updater</figcaption></figure>
     </div>
   </section>
 
@@ -194,7 +200,7 @@
     <p class="sub">Powered by Gifted Tech services, built to be fast and reliable.</p>
     <div class="steps">
       <div class="step glass" data-aos="fade-up" data-aos-delay="0"><div class="num">1</div><h3>Search</h3><p>Search runs through the mcow API at mcow.gifted.eu.cc, returning up to 20 results with automatic retries.</p></div>
-      <div class="step glass" data-aos="fade-up" data-aos-delay="120"><div class="num">2</div><h3>Stream or download</h3><p>Audio streams from mcow with yt.gifted.co.ke as fallback. Video downloads come through our downloader service in your chosen quality.</p></div>
+      <div class="step glass" data-aos="fade-up" data-aos-delay="120"><div class="num">2</div><h3>Stream or download</h3><p>YouTube audio streams from mcow with yt.gifted.co.ke as fallback, and video comes in your chosen quality. TikTok videos, photo slides and audio save without watermark.</p></div>
       <div class="step glass" data-aos="fade-up" data-aos-delay="240"><div class="num">3</div><h3>Play offline</h3><p>Downloads land in your library and play anytime, anywhere, with no internet needed. The app checks for updates on open.</p></div>
     </div>
   </section>

@@ -43,6 +43,11 @@ Install: download `app-release.apk`, open it on your Android phone (Android 7 or
 <img src="public/assets/up_next_queue.jpg" width="220" alt="Up Next Queue" />
 <img src="public/assets/library_audio.jpg" width="220" alt="Audio Library" />
 <img src="public/assets/library_video.jpg" width="220" alt="Video Library" />
+<img src="public/assets/tiktok_saver.jpg" width="220" alt="TikTok Saver" />
+<img src="public/assets/tiktok_video.jpg" width="220" alt="TikTok Video" />
+<img src="public/assets/tiktok_photos.jpg" width="220" alt="TikTok Photo Slides" />
+<img src="public/assets/settings.jpg" width="220" alt="Settings" />
+<img src="public/assets/updater.jpg" width="220" alt="App Updater" />
 
 
 
