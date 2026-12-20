@@ -52,7 +52,7 @@
   .brand span em{font-style:normal;color:var(--accent)}
   .links{display:flex;gap:26px;font-weight:600;color:var(--muted)}
   .links a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 26px;border-radius:999px;font-weight:700;background:var(--accent);color:#ffffff;box-shadow:0 10px 30px rgba(0,158,96,.30);transition:transform .2s,background .2s}
+  .btn{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:12px 26px;border-radius:999px;font-weight:700;background:var(--accent);color:#ffffff;box-shadow:0 10px 30px rgba(0,158,96,.30);transition:transform .2s,background .2s}
   .btn:hover{transform:translateY(-2px);background:var(--accent-dark)}
   .btn.ghost{background:#ffffff;color:var(--text);border:1px solid var(--border);box-shadow:none}
   nav .btn{padding:9px 20px}
@@ -184,7 +184,8 @@
     .shots figure{width:190px}
     section{margin:44px 0}
     .btn{padding:11px 20px}
-    .cta .btn{flex:1;justify-content:center}
+    .cta{flex-direction:column;align-items:stretch}
+    .cta .btn{justify-content:center;white-space:nowrap}
     .foot-links{gap:16px;justify-content:center}
   }
   img{max-width:100%}
@@ -307,6 +308,16 @@
   </div>
 </footer>
 
+
+<div class="theme-modal" id="themeModal" role="dialog" aria-modal="true" aria-label="Choose theme">
+  <div class="theme-box glass">
+    <h3>Choose theme</h3>
+    <button class="theme-opt" data-theme-choice="device"><i class="fa-solid fa-circle-half-stroke"></i> Device <i class="fa-solid fa-check check"></i></button>
+    <button class="theme-opt" data-theme-choice="light"><i class="fa-solid fa-sun"></i> Light <i class="fa-solid fa-check check"></i></button>
+    <button class="theme-opt" data-theme-choice="dark"><i class="fa-solid fa-moon"></i> Dark <i class="fa-solid fa-check check"></i></button>
+  </div>
+</div>
+
 <script>
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('overlay');
@@ -352,13 +363,5 @@
   })();
 </script>
 
-<div class="theme-modal" id="themeModal" role="dialog" aria-modal="true" aria-label="Choose theme">
-  <div class="theme-box glass">
-    <h3>Choose theme</h3>
-    <button class="theme-opt" data-theme-choice="device"><i class="fa-solid fa-circle-half-stroke"></i> Device <i class="fa-solid fa-check check"></i></button>
-    <button class="theme-opt" data-theme-choice="light"><i class="fa-solid fa-sun"></i> Light <i class="fa-solid fa-check check"></i></button>
-    <button class="theme-opt" data-theme-choice="dark"><i class="fa-solid fa-moon"></i> Dark <i class="fa-solid fa-check check"></i></button>
-  </div>
-</div>
 </body>
 </html>
