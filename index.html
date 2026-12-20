@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="public/assets/logo.png">
 <link rel="apple-touch-icon" href="public/assets/logo.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   :root{
@@ -20,7 +21,21 @@
     --glass:rgba(255,255,255,.72); --glass-strong:rgba(255,255,255,.92); --border:rgba(16,24,40,.12);
     --soft:#eef7f2;
   }
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:110px}
+  ::selection{background:var(--accent);color:#ffffff}
+  ::-webkit-scrollbar{width:10px;height:8px}
+  ::-webkit-scrollbar-track{background:#f3f6f4}
+  ::-webkit-scrollbar-thumb{background:#c9d8d0;border-radius:99px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+  a,button{transition:color .25s ease,background .25s ease,transform .25s ease,box-shadow .25s ease}
+  .links a{position:relative;padding:4px 0}
+  .links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);border-radius:2px;transition:width .3s ease}
+  .links a:hover::after{width:100%}
+  .shots{scrollbar-width:thin}
+  .shots figure{transition:transform .35s ease}
+  .shots figure:hover{transform:translateY(-8px)}
+  .phone{transition:transform .5s ease}
+  .phone:hover{transform:rotate(0deg) translateY(-6px)}
   body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
   .glass{background:var(--glass);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--border);border-radius:20px;box-shadow:0 18px 50px rgba(16,24,40,.10)}
   a{color:inherit;text-decoration:none}
@@ -78,9 +93,13 @@
   .download{padding:52px 40px;text-align:center;background:var(--soft)}
   .download img.logo{width:84px;height:84px;border-radius:22px;margin-bottom:18px}
   .download p{color:var(--muted);margin:14px auto 30px;max-width:560px}
-  footer{width:min(1120px,calc(100% - 36px));margin:0 auto 34px;padding:30px 34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);align-items:center}
-  footer a:hover{color:var(--text)}
-  .foot-links{display:flex;gap:22px;flex-wrap:wrap}
+  footer{border-top:1px solid var(--border);margin-top:90px}
+  .foot-inner{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:28px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.94rem}
+  .foot-brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)}
+  .foot-brand img{width:30px;height:30px;border-radius:9px}
+  .foot-links{display:flex;gap:24px;flex-wrap:wrap}
+  .foot-links a:hover{color:var(--accent)}
+  @media(max-width:640px){.foot-inner{justify-content:center;text-align:center}}
   @media(max-width:820px){
     .links,nav .btn{display:none}
     .burger{display:block}
@@ -116,20 +135,21 @@
   <a class="side" href="#screenshots"><i class="fa-solid fa-mobile-screen"></i> Screenshots</a>
   <a class="side" href="#how"><i class="fa-solid fa-gears"></i> How it works</a>
   <a class="side" href="#download"><i class="fa-solid fa-download"></i> Download</a>
-  <a class="side" href="https://github.com/mauricegift/media-pulse" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub repo</a>
+  <a class="side" href="https://github.com/mauricegift/media-pulse" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
   <a class="side" href="https://gifted.co.ke" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> Gifted Tech</a>
   <a class="btn" href="https://github.com/mauricegift/media-pulse/releases/latest/download/app-release.apk"><i class="fa-solid fa-download"></i> Download APK</a>
   <small>MediaPulse by Gifted Tech<br>Free for Android 7.0 and above</small>
 </aside>
 
 <main id="top">
-  <section class="hero glass">
+  <section class="hero glass" data-aos="fade-up">
     <div>
       <h1>Stream it. Download it. <span class="accent">Play it offline.</span></h1>
       <p>MediaPulse is a free Android media app by Gifted Tech. Search YouTube, stream audio or video instantly, download in your chosen quality, save TikTok videos, and enjoy everything offline in one beautiful player.</p>
       <div class="cta">
         <a class="btn" href="https://github.com/mauricegift/media-pulse/releases/latest/download/app-release.apk"><i class="fa-brands fa-android"></i> Download for Android</a>
         <a class="btn ghost" href="#features">See features</a>
+        <a class="btn ghost" href="https://github.com/mauricegift/media-pulse" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a>
       </div>
       <div class="meta">
         <span><i class="fa-solid fa-gift"></i><b>Free</b> forever</span>
@@ -138,63 +158,67 @@
         <span><i class="fa-solid fa-rotate"></i><b>Automatic updates</b> in app</span>
       </div>
     </div>
-    <div class="phone"><img src="public/assets/now_playing.jpg" alt="MediaPulse now playing screen"></div>
+    <div class="phone" data-aos="zoom-in" data-aos-delay="200"><img src="public/assets/now_playing.jpg" alt="MediaPulse now playing screen"></div>
   </section>
 
-  <section id="features">
+  <section id="features" data-aos="fade-up">
     <h2>Everything in one app</h2>
     <p class="sub">No juggling five apps. MediaPulse searches, streams, downloads and plays, with a library that works fully offline.</p>
     <div class="grid">
-      <div class="card glass"><div class="icon"><i class="fa-solid fa-magnifying-glass"></i></div><h3>YouTube search</h3><p>Search YouTube right inside the app with fast results, thumbnails, duration and view counts.</p></div>
-      <div class="card glass"><div class="icon"><i class="fa-solid fa-headphones"></i></div><h3>Stream audio or video</h3><p>Tap a result and choose. Stream audio for music, or watch the video in the pro player with quality switching.</p></div>
-      <div class="card glass"><div class="icon"><i class="fa-solid fa-download"></i></div><h3>Downloads your way</h3><p>Download audio or video in the quality you pick, up to 10 at once with a smart queue for the rest.</p></div>
-      <div class="card glass"><div class="icon"><i class="fa-brands fa-tiktok"></i></div><h3>TikTok saver</h3><p>Paste a TikTok link and save the video straight to your library for offline watching.</p></div>
-      <div class="card glass"><div class="icon"><i class="fa-solid fa-folder-open"></i></div><h3>Offline library</h3><p>Audio and video tabs, downloaded and device media, folders and multi select delete. Your collection, organised.</p></div>
-      <div class="card glass"><div class="icon"><i class="fa-solid fa-circle-play"></i></div><h3>Pro player</h3><p>Mini player, notification controls, repeat and shuffle, up next queue and background playback.</p></div>
+      <div class="card glass" data-aos="fade-up" data-aos-delay="0"><div class="icon"><i class="fa-solid fa-magnifying-glass"></i></div><h3>YouTube search</h3><p>Search YouTube right inside the app with fast results, thumbnails, duration and view counts.</p></div>
+      <div class="card glass" data-aos="fade-up" data-aos-delay="120"><div class="icon"><i class="fa-solid fa-headphones"></i></div><h3>Stream audio or video</h3><p>Tap a result and choose. Stream audio for music, or watch the video in the pro player with quality switching.</p></div>
+      <div class="card glass" data-aos="fade-up" data-aos-delay="240"><div class="icon"><i class="fa-solid fa-download"></i></div><h3>Downloads your way</h3><p>Download audio or video in the quality you pick, up to 10 at once with a smart queue for the rest.</p></div>
+      <div class="card glass" data-aos="fade-up" data-aos-delay="0"><div class="icon"><i class="fa-brands fa-tiktok"></i></div><h3>TikTok saver</h3><p>Paste a TikTok link and save the video straight to your library for offline watching.</p></div>
+      <div class="card glass" data-aos="fade-up" data-aos-delay="120"><div class="icon"><i class="fa-solid fa-folder-open"></i></div><h3>Offline library</h3><p>Audio and video tabs, downloaded and device media, folders and multi select delete. Your collection, organised.</p></div>
+      <div class="card glass" data-aos="fade-up" data-aos-delay="240"><div class="icon"><i class="fa-solid fa-circle-play"></i></div><h3>Pro player</h3><p>Mini player, notification controls, repeat and shuffle, up next queue and background playback.</p></div>
     </div>
   </section>
 
-  <section id="screenshots">
+  <section id="screenshots" data-aos="fade-up">
     <h2>See it in action</h2>
     <p class="sub">A clean interface built for music lovers, with light and dark themes. Swipe through the screens.</p>
     <div class="shots">
-      <figure><img src="public/assets/home.jpg" alt="Home, search or paste any link" loading="lazy"><figcaption>Home</figcaption></figure>
-      <figure><img src="public/assets/search_results.jpg" alt="Search results" loading="lazy"><figcaption>Search Results</figcaption></figure>
-      <figure><img src="public/assets/download_chooser.jpg" alt="Download audio or video" loading="lazy"><figcaption>Audio or Video</figcaption></figure>
-      <figure><img src="public/assets/quality_picker.jpg" alt="Choose video quality" loading="lazy"><figcaption>Quality Picker</figcaption></figure>
-      <figure><img src="public/assets/now_playing.jpg" alt="Now playing" loading="lazy"><figcaption>Now Playing</figcaption></figure>
-      <figure><img src="public/assets/up_next_queue.jpg" alt="Up next queue" loading="lazy"><figcaption>Up Next Queue</figcaption></figure>
-      <figure><img src="public/assets/library_audio.jpg" alt="Audio library" loading="lazy"><figcaption>Audio Library</figcaption></figure>
-      <figure><img src="public/assets/library_video.jpg" alt="Video library" loading="lazy"><figcaption>Video Library</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="0"><img src="public/assets/home.jpg" alt="Home, search or paste any link" loading="lazy"><figcaption>Home</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="80"><img src="public/assets/search_results.jpg" alt="Search results" loading="lazy"><figcaption>Search Results</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="160"><img src="public/assets/download_chooser.jpg" alt="Download audio or video" loading="lazy"><figcaption>Audio or Video</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="240"><img src="public/assets/quality_picker.jpg" alt="Choose video quality" loading="lazy"><figcaption>Quality Picker</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="320"><img src="public/assets/now_playing.jpg" alt="Now playing" loading="lazy"><figcaption>Now Playing</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="400"><img src="public/assets/up_next_queue.jpg" alt="Up next queue" loading="lazy"><figcaption>Up Next Queue</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="480"><img src="public/assets/library_audio.jpg" alt="Audio library" loading="lazy"><figcaption>Audio Library</figcaption></figure>
+      <figure data-aos="fade-up" data-aos-delay="560"><img src="public/assets/library_video.jpg" alt="Video library" loading="lazy"><figcaption>Video Library</figcaption></figure>
     </div>
   </section>
 
-  <section id="how">
+  <section id="how" data-aos="fade-up">
     <h2>How it works</h2>
     <p class="sub">Powered by Gifted Tech services, built to be fast and reliable.</p>
     <div class="steps">
-      <div class="step glass"><div class="num">1</div><h3>Search</h3><p>Search runs through the mcow API at mcow.gifted.eu.cc, returning up to 20 results with automatic retries.</p></div>
-      <div class="step glass"><div class="num">2</div><h3>Stream or download</h3><p>Audio streams from mcow with yt.gifted.co.ke as fallback. Video downloads come through our downloader service in your chosen quality.</p></div>
-      <div class="step glass"><div class="num">3</div><h3>Play offline</h3><p>Downloads land in your library and play anytime, anywhere, with no internet needed. The app checks for updates on open.</p></div>
+      <div class="step glass" data-aos="fade-up" data-aos-delay="0"><div class="num">1</div><h3>Search</h3><p>Search runs through the mcow API at mcow.gifted.eu.cc, returning up to 20 results with automatic retries.</p></div>
+      <div class="step glass" data-aos="fade-up" data-aos-delay="120"><div class="num">2</div><h3>Stream or download</h3><p>Audio streams from mcow with yt.gifted.co.ke as fallback. Video downloads come through our downloader service in your chosen quality.</p></div>
+      <div class="step glass" data-aos="fade-up" data-aos-delay="240"><div class="num">3</div><h3>Play offline</h3><p>Downloads land in your library and play anytime, anywhere, with no internet needed. The app checks for updates on open.</p></div>
     </div>
   </section>
 
-  <section id="download" class="download glass">
+  <section id="download" class="download glass" data-aos="zoom-in">
     <img class="logo" src="public/assets/logo.png" alt="MediaPulse logo">
     <h2>Get MediaPulse</h2>
     <p>Free download, about 5 MB. Works on Android 7.0 and above. After installing, the app keeps itself up to date automatically.</p>
     <a class="btn" href="https://github.com/mauricegift/media-pulse/releases/latest/download/app-release.apk"><i class="fa-solid fa-download"></i> Download latest APK</a>
-    <p style="margin-top:18px;font-size:.92rem">Or browse all releases on <a href="https://github.com/mauricegift/media-pulse/releases" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">GitHub</a>.</p>
+    <p style="margin-top:18px;font-size:.92rem">Open source. Browse the <a href="https://github.com/mauricegift/media-pulse" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">source code</a> or all <a href="https://github.com/mauricegift/media-pulse/releases" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">releases</a> on GitHub.</p>
   </section>
 </main>
 
-<footer class="glass">
-  <div><b style="color:var(--text)">MediaPulse</b> by <a href="https://gifted.co.ke" target="_blank" rel="noopener">Gifted Tech</a></div>
-  <div class="foot-links">
-    <a href="#features">Features</a>
-    <a href="#screenshots">Screenshots</a>
-    <a href="https://github.com/mauricegift/media-pulse" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
-    <a href="mailto:maurice@gifted.co.ke"><i class="fa-solid fa-envelope"></i> Contact</a>
+<footer>
+  <div class="foot-inner">
+    <a class="foot-brand" href="#top"><img src="public/assets/logo.png" alt="MediaPulse logo"> MediaPulse</a>
+    <nav class="foot-links">
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/mauricegift/media-pulse" target="_blank" rel="noopener">Source Code</a>
+      <a href="mailto:maurice@gifted.co.ke">Contact</a>
+    </nav>
+    <span>© 2026 <a href="https://gifted.co.ke" target="_blank" rel="noopener">Gifted Tech</a></span>
   </div>
 </footer>
 
@@ -208,6 +232,10 @@
   overlay.addEventListener('click', close);
   sidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+</script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 60 });
 </script>
 </body>
 </html>
