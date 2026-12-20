@@ -35,38 +35,16 @@ Install: download `app-release.apk`, open it on your Android phone (Android 7 or
 
 ## Screenshots
 
-<p align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <img src="public/assets/youtube_hub.jpg" width="240" alt="YouTube Hub (Dark Theme)" /><br />
-        <sub><b>YouTube Hub</b></sub>
-      </td>
-      <td align="center">
-        <img src="public/assets/tiktok_saver.jpg" width="240" alt="TikTok Saver (Dark Theme)" /><br />
-        <sub><b>TikTok Saver</b></sub>
-      </td>
-      <td align="center">
-        <img src="public/assets/media_library.jpg" width="240" alt="Media Library (Dark Theme)" /><br />
-        <sub><b>Media Library</b></sub>
-      </td>
-    </tr>
-    <tr>
-      <td align="center">
-        <img src="public/assets/now_playing.jpg" width="240" alt="Now Playing Player (Light Theme)" /><br />
-        <sub><b>Now Playing Sheet</b></sub>
-      </td>
-      <td align="center">
-        <img src="public/assets/up_next_queue.jpg" width="240" alt="Up Next Queue (Light Theme)" /><br />
-        <sub><b>Up Next Queue</b></sub>
-      </td>
-      <td align="center">
-        <img src="public/assets/settings.jpg" width="240" alt="Settings & Updates (Light Theme)" /><br />
-        <sub><b>Settings & Updates</b></sub>
-      </td>
-    </tr>
-  </table>
-</p>
+<img src="public/assets/home.jpg" width="220" alt="Home" />
+<img src="public/assets/search_results.jpg" width="220" alt="Search Results" />
+<img src="public/assets/download_chooser.jpg" width="220" alt="Download Audio or Video" />
+<img src="public/assets/quality_picker.jpg" width="220" alt="Quality Picker" />
+<img src="public/assets/now_playing.jpg" width="220" alt="Now Playing" />
+<img src="public/assets/up_next_queue.jpg" width="220" alt="Up Next Queue" />
+<img src="public/assets/library_audio.jpg" width="220" alt="Audio Library" />
+<img src="public/assets/library_video.jpg" width="220" alt="Video Library" />
+
+
 
 ---
 
