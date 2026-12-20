@@ -38,27 +38,27 @@ Install: download `app-release.apk`, open it on your Android phone (Android 7 or
 <p align="center">
   <table>
     <tr>
-      <td align="center"><img src="public/assets/home.jpg" width="240" alt="Home" /><br /><sub><b>Home</b></sub></td>
-      <td align="center"><img src="public/assets/search_results.jpg" width="240" alt="Search Results" /><br /><sub><b>Search Results</b></sub></td>
-      <td align="center"><img src="public/assets/download_chooser.jpg" width="240" alt="Audio or Video" /><br /><sub><b>Audio or Video</b></sub></td>
+      <td align="center"><img src="public/assets/framed/home.png" width="240" alt="Home" /><br /><sub><b>Home</b></sub></td>
+      <td align="center"><img src="public/assets/framed/search_results.png" width="240" alt="Search Results" /><br /><sub><b>Search Results</b></sub></td>
+      <td align="center"><img src="public/assets/framed/download_chooser.png" width="240" alt="Audio or Video" /><br /><sub><b>Audio or Video</b></sub></td>
     </tr>
     <tr>
-      <td align="center"><img src="public/assets/quality_picker.jpg" width="240" alt="Quality Picker" /><br /><sub><b>Quality Picker</b></sub></td>
-      <td align="center"><img src="public/assets/tiktok_saver.jpg" width="240" alt="TikTok Saver" /><br /><sub><b>TikTok Saver</b></sub></td>
-      <td align="center"><img src="public/assets/tiktok_video.jpg" width="240" alt="TikTok Video" /><br /><sub><b>TikTok Video</b></sub></td>
+      <td align="center"><img src="public/assets/framed/quality_picker.png" width="240" alt="Quality Picker" /><br /><sub><b>Quality Picker</b></sub></td>
+      <td align="center"><img src="public/assets/framed/tiktok_saver.png" width="240" alt="TikTok Saver" /><br /><sub><b>TikTok Saver</b></sub></td>
+      <td align="center"><img src="public/assets/framed/tiktok_video.png" width="240" alt="TikTok Video" /><br /><sub><b>TikTok Video</b></sub></td>
     </tr>
     <tr>
-      <td align="center"><img src="public/assets/tiktok_photos.jpg" width="240" alt="TikTok Photo Slides" /><br /><sub><b>TikTok Photo Slides</b></sub></td>
-      <td align="center"><img src="public/assets/now_playing.jpg" width="240" alt="Now Playing" /><br /><sub><b>Now Playing</b></sub></td>
-      <td align="center"><img src="public/assets/up_next_queue.jpg" width="240" alt="Up Next Queue" /><br /><sub><b>Up Next Queue</b></sub></td>
+      <td align="center"><img src="public/assets/framed/tiktok_photos.png" width="240" alt="TikTok Photo Slides" /><br /><sub><b>TikTok Photo Slides</b></sub></td>
+      <td align="center"><img src="public/assets/framed/now_playing.png" width="240" alt="Now Playing" /><br /><sub><b>Now Playing</b></sub></td>
+      <td align="center"><img src="public/assets/framed/up_next_queue.png" width="240" alt="Up Next Queue" /><br /><sub><b>Up Next Queue</b></sub></td>
     </tr>
     <tr>
-      <td align="center"><img src="public/assets/library_audio.jpg" width="240" alt="Audio Library" /><br /><sub><b>Audio Library</b></sub></td>
-      <td align="center"><img src="public/assets/library_video.jpg" width="240" alt="Video Library" /><br /><sub><b>Video Library</b></sub></td>
-      <td align="center"><img src="public/assets/settings.jpg" width="240" alt="Settings" /><br /><sub><b>Settings</b></sub></td>
+      <td align="center"><img src="public/assets/framed/library_audio.png" width="240" alt="Audio Library" /><br /><sub><b>Audio Library</b></sub></td>
+      <td align="center"><img src="public/assets/framed/library_video.png" width="240" alt="Video Library" /><br /><sub><b>Video Library</b></sub></td>
+      <td align="center"><img src="public/assets/framed/settings.png" width="240" alt="Settings" /><br /><sub><b>Settings</b></sub></td>
     </tr>
     <tr>
-      <td align="center"><img src="public/assets/updater.jpg" width="240" alt="App Updater" /><br /><sub><b>App Updater</b></sub></td>
+      <td align="center"><img src="public/assets/framed/updater.png" width="240" alt="App Updater" /><br /><sub><b>App Updater</b></sub></td>
     </tr>
   </table>
 </p>
