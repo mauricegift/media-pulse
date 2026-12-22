@@ -65,7 +65,33 @@ class McowAudioApiClient(
         val trimmed = query.trim()
         if (trimmed.isEmpty()) return@withContext emptyList()
 
-        val requestUrl = buildYtsUrl(baseUrl, trimmed)
+        // mcow search first; if it errors or returns no results, fall
+        // back to our own yt.gifted.co.ke /api/yts search.
+        val primary = runCatching {
+            searchOnce(buildYtsUrl(baseUrl, trimmed), onAttempt)
+        }
+        val primaryResults = primary.getOrNull()
+        if (!primaryResults.isNullOrEmpty()) return@withContext primaryResults
+
+        val fallback = runCatching {
+            searchOnce(buildYtsUrl(YtGiftedApiClient.BASE_URL, trimmed), onAttempt)
+        }
+        val fallbackResults = fallback.getOrNull()
+        if (!fallbackResults.isNullOrEmpty()) return@withContext fallbackResults
+
+        if (primary.exceptionOrNull() is CancellationException) {
+            throw primary.exceptionOrNull() as CancellationException
+        }
+        // Both empty or failed: surface the mcow error if there was one,
+        // otherwise it is a genuine no-results search.
+        primary.exceptionOrNull()?.let { throw it }
+        emptyList()
+    }
+
+    private suspend fun searchOnce(
+        requestUrl: String,
+        onAttempt: ((attempt: Int, maxAttempts: Int) -> Unit)?,
+    ): List<AudioTrack> =
         retryWithBackoff(maxAttempts = MAX_ATTEMPTS, onAttempt = onAttempt) {
             val request = Request.Builder()
                 .url(requestUrl)
@@ -83,7 +109,6 @@ class McowAudioApiClient(
                 parseSearchResults(bodyString)
             }
         }
-    }
 
     suspend fun resolveDirectYouTubeUrl(
         baseUrl: String,
@@ -291,6 +316,12 @@ class McowAudioApiClient(
                     ?: root.optJSONArray("videos")
                     ?: root.optJSONArray("items")
                     ?: root.optJSONObject("data")?.let { nested ->
+                        nested.optJSONArray("results")
+                            ?: nested.optJSONArray("videos")
+                            ?: nested.optJSONArray("items")
+                    }
+                    ?: root.optJSONObject("results")?.let { nested ->
+                        // yt.gifted.co.ke shape: { results: { results: [...] } }
                         nested.optJSONArray("results")
                             ?: nested.optJSONArray("videos")
                             ?: nested.optJSONArray("items")
